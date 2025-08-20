@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculadora Avançada</title>
+  <title>Calculadora Científica</title>
   <style>
     body {
       display: flex;
       justify-content: center;
       align-items: center;
       height: 100vh;
-      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
       font-family: "Segoe UI", sans-serif;
       margin: 0;
     }
     .calculadora {
-      background: #222;
+      background: #1c1c1c;
       padding: 20px;
       border-radius: 20px;
       box-shadow: 0 0 30px rgba(0,0,0,0.7);
-      width: 320px;
+      width: 400px;
     }
     #display {
       width: 100%;
@@ -30,27 +30,27 @@
       padding: 10px;
       border: none;
       border-radius: 10px;
-      background: #111;
+      background: #000;
       color: #0f0;
       box-shadow: inset 0 0 10px #000;
     }
     .btns {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
     }
     button {
-      padding: 20px;
-      font-size: 1.2em;
+      padding: 15px;
+      font-size: 1em;
       border: none;
-      border-radius: 12px;
-      background: #444;
+      border-radius: 10px;
+      background: #333;
       color: white;
       cursor: pointer;
       transition: transform 0.2s, background 0.3s;
     }
     button:hover {
-      background: #666;
+      background: #555;
       transform: scale(1.05);
     }
     .igual {
@@ -80,43 +80,56 @@
     <div class="btns">
       <button onclick="limpar()" class="limpar">C</button>
       <button onclick="backspace()">⌫</button>
-      <button onclick="adicionar('%')" class="extra">%</button>
-      <button onclick="adicionar('/')" class="extra">÷</button>
-      <button onclick="adicionar('7')">7</button>
-      <button onclick="adicionar('8')">8</button>
-      <button onclick="adicionar('9')">9</button>
-      <button onclick="adicionar('*')" class="extra">×</button>
-      <button onclick="adicionar('4')">4</button>
-      <button onclick="adicionar('5')">5</button>
-      <button onclick="adicionar('6')">6</button>
-      <button onclick="adicionar('-')" class="extra">−</button>
-      <button onclick="adicionar('1')">1</button>
-      <button onclick="adicionar('2')">2</button>
-      <button onclick="adicionar('3')">3</button>
-      <button onclick="adicionar('+')" class="extra">+</button>
-      <button onclick="adicionar('0')" style="grid-column: span 2;">0</button>
-      <button onclick="adicionar('.')">.</button>
+      <button onclick="inserir('(')">(</button>
+      <button onclick="inserir(')')">)</button>
+      <button onclick="inserir('/')">÷</button>
+
+      <button onclick="inserir('7')">7</button>
+      <button onclick="inserir('8')">8</button>
+      <button onclick="inserir('9')">9</button>
+      <button onclick="inserir('*')">×</button>
+      <button onclick="potencia()">xʸ</button>
+
+      <button onclick="inserir('4')">4</button>
+      <button onclick="inserir('5')">5</button>
+      <button onclick="inserir('6')">6</button>
+      <button onclick="inserir('-')">−</button>
+      <button onclick="inserir('%')">%</button>
+
+      <button onclick="inserir('1')">1</button>
+      <button onclick="inserir('2')">2</button>
+      <button onclick="inserir('3')">3</button>
+      <button onclick="inserir('+')">+</button>
+      <button onclick="fatorial()">n!</button>
+
+      <button onclick="inserir('0')">0</button>
+      <button onclick="inserir('.')">.</button>
+      <button onclick="raiz()">√</button>
+      <button onclick="logaritmo()">log</button>
+      <button onclick="exp()">eˣ</button>
+
+      <button onclick="sin()">sin</button>
+      <button onclick="cos()">cos</button>
+      <button onclick="tan()">tan</button>
+      <button onclick="pi()">π</button>
+      <button onclick="euler()">e</button>
+
       <button onclick="calcular()" class="igual">=</button>
-      <button onclick="raiz()" class="extra">√</button>
-      <button onclick="potencia()" class="extra">x²</button>
     </div>
   </div>
 
   <script>
     let display = document.getElementById("display");
 
-    function adicionar(valor) {
+    function inserir(valor) {
       display.value += valor;
     }
-
     function limpar() {
       display.value = "";
     }
-
     function backspace() {
       display.value = display.value.slice(0, -1);
     }
-
     function calcular() {
       try {
         display.value = eval(display.value);
@@ -125,31 +138,59 @@
       }
     }
 
+    // Funções extras
     function raiz() {
-      try {
-        display.value = Math.sqrt(eval(display.value));
-      } catch {
-        display.value = "Erro";
-      }
+      display.value = Math.sqrt(eval(display.value));
     }
-
     function potencia() {
-      try {
-        display.value = Math.pow(eval(display.value), 2);
-      } catch {
+      let base = eval(display.value);
+      let expoente = prompt("Digite o expoente:");
+      display.value = Math.pow(base, expoente);
+    }
+    function fatorial() {
+      let n = eval(display.value);
+      if (n < 0) {
         display.value = "Erro";
+        return;
       }
+      let res = 1;
+      for (let i = 1; i <= n; i++) res *= i;
+      display.value = res;
+    }
+    function logaritmo() {
+      display.value = Math.log10(eval(display.value));
+    }
+    function exp() {
+      display.value = Math.exp(eval(display.value));
+    }
+    function sin() {
+      display.value = Math.sin(toRad(eval(display.value)));
+    }
+    function cos() {
+      display.value = Math.cos(toRad(eval(display.value)));
+    }
+    function tan() {
+      display.value = Math.tan(toRad(eval(display.value)));
+    }
+    function pi() {
+      display.value += Math.PI;
+    }
+    function euler() {
+      display.value += Math.E;
+    }
+    function toRad(graus) {
+      return graus * (Math.PI / 180);
     }
 
-    // Atalhos do teclado
+    // Teclado
     document.addEventListener("keydown", function(e) {
-      if(!isNaN(e.key) || "+-*/.%".includes(e.key)) {
-        adicionar(e.key);
+      if (!isNaN(e.key) || "+-*/.%().".includes(e.key)) {
+        inserir(e.key);
       } else if (e.key === "Enter") {
         calcular();
       } else if (e.key === "Backspace") {
         backspace();
-      } else if (e.key === "c" || e.key === "C") {
+      } else if (e.key.toLowerCase() === "c") {
         limpar();
       }
     });
