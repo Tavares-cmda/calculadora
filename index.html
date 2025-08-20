@@ -3,51 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculadora</title>
+  <title>Calculadora Avançada</title>
   <style>
     body {
       display: flex;
       justify-content: center;
       align-items: center;
       height: 100vh;
-      background: #1e1e1e;
-      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
     }
     .calculadora {
-      background: #333;
+      background: #222;
       padding: 20px;
-      border-radius: 15px;
-      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.7);
+      width: 320px;
     }
     #display {
       width: 100%;
-      height: 50px;
+      height: 60px;
       margin-bottom: 15px;
       text-align: right;
-      font-size: 1.5em;
+      font-size: 1.8em;
       padding: 10px;
       border: none;
       border-radius: 10px;
       background: #111;
       color: #0f0;
+      box-shadow: inset 0 0 10px #000;
     }
     .btns {
       display: grid;
-      grid-template-columns: repeat(4, 70px);
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
     }
     button {
       padding: 20px;
       font-size: 1.2em;
       border: none;
-      border-radius: 10px;
-      background: #555;
+      border-radius: 12px;
+      background: #444;
       color: white;
       cursor: pointer;
-      transition: 0.2s;
+      transition: transform 0.2s, background 0.3s;
     }
     button:hover {
-      background: #777;
+      background: #666;
+      transform: scale(1.05);
     }
     .igual {
       grid-column: span 2;
@@ -62,6 +66,12 @@
     .limpar:hover {
       background: #c82333;
     }
+    .extra {
+      background: #17a2b8;
+    }
+    .extra:hover {
+      background: #138496;
+    }
   </style>
 </head>
 <body>
@@ -69,22 +79,26 @@
     <input type="text" id="display" disabled>
     <div class="btns">
       <button onclick="limpar()" class="limpar">C</button>
-      <button onclick="adicionar('/')">÷</button>
-      <button onclick="adicionar('*')">×</button>
-      <button onclick="adicionar('-')">−</button>
+      <button onclick="backspace()">⌫</button>
+      <button onclick="adicionar('%')" class="extra">%</button>
+      <button onclick="adicionar('/')" class="extra">÷</button>
       <button onclick="adicionar('7')">7</button>
       <button onclick="adicionar('8')">8</button>
       <button onclick="adicionar('9')">9</button>
-      <button onclick="adicionar('+')">+</button>
+      <button onclick="adicionar('*')" class="extra">×</button>
       <button onclick="adicionar('4')">4</button>
       <button onclick="adicionar('5')">5</button>
       <button onclick="adicionar('6')">6</button>
-      <button onclick="adicionar('.')">.</button>
+      <button onclick="adicionar('-')" class="extra">−</button>
       <button onclick="adicionar('1')">1</button>
       <button onclick="adicionar('2')">2</button>
       <button onclick="adicionar('3')">3</button>
-      <button onclick="calcular()" class="igual">=</button>
+      <button onclick="adicionar('+')" class="extra">+</button>
       <button onclick="adicionar('0')" style="grid-column: span 2;">0</button>
+      <button onclick="adicionar('.')">.</button>
+      <button onclick="calcular()" class="igual">=</button>
+      <button onclick="raiz()" class="extra">√</button>
+      <button onclick="potencia()" class="extra">x²</button>
     </div>
   </div>
 
@@ -99,6 +113,10 @@
       display.value = "";
     }
 
+    function backspace() {
+      display.value = display.value.slice(0, -1);
+    }
+
     function calcular() {
       try {
         display.value = eval(display.value);
@@ -106,6 +124,35 @@
         display.value = "Erro";
       }
     }
+
+    function raiz() {
+      try {
+        display.value = Math.sqrt(eval(display.value));
+      } catch {
+        display.value = "Erro";
+      }
+    }
+
+    function potencia() {
+      try {
+        display.value = Math.pow(eval(display.value), 2);
+      } catch {
+        display.value = "Erro";
+      }
+    }
+
+    // Atalhos do teclado
+    document.addEventListener("keydown", function(e) {
+      if(!isNaN(e.key) || "+-*/.%".includes(e.key)) {
+        adicionar(e.key);
+      } else if (e.key === "Enter") {
+        calcular();
+      } else if (e.key === "Backspace") {
+        backspace();
+      } else if (e.key === "c" || e.key === "C") {
+        limpar();
+      }
+    });
   </script>
 </body>
 </html>
